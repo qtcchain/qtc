@@ -366,19 +366,22 @@ the derivation rules and the federation's signing software. Findings and fixes a
 matching heads are each useful evidence. None of them, alone or together, shows recovery while
 the federation refuses.
 
-**Status on 2026-11-26.**
+**Status on 2026-11-30.** Written on 2026-11-26; the E3 row and the paragraph under the table
+were revised on 2026-11-30, after the carrier defect they describe was fixed.
 
 | Milestone | Status |
 |---|---|
 | E1 | Not started. Stages B and C are roadmap items with no consensus code. The five points are open |
 | E2 | Not possible by construction. The only unilateral path exercised is the refund of an uncredited deposit, on the devnet |
-| E3 | Not met. The batcher has posted every testnet batch in witness carriers, so the data is on QTC. The verifier has read none of it from there: none of the 5,266 batch derivations in its testnet log took its data from QTC. Carrier assembly rejects a batch that spans more than one carrier, and the fallback store hides the failure. It works on the devnet, where a batch fits one carrier. No fallback-free mode and no exit-proof tool exist, and the time of a full re-derivation is neither bounded nor recently measured |
+| E3 | Not met. The batcher has posted every testnet batch in witness carriers, so the data is on QTC. Until 2026-11-30 no verifier had read any of it from there: carrier assembly rejected a batch that spans more than one carrier, testnet batches span two, and the fallback store hid the failure. That defect is fixed. All 4,695 anchors then on QTC reassemble to their data roots, both testnet verifiers have taken their batch data from QTC since, and a verifier now warns when carriers are present but unusable. Still missing: no node has derived the chain from the registry start with the fallback store absent, no fallback-free mode and no exit-proof tool exist, a batch's data source is reported in the log only, and the time of a full re-derivation is neither bounded nor recently measured |
 | E4 | Partly. Double credit, phantom credit and censorship were drilled on the devnet. The rest of section 17 item 4 is not recorded as run, the testnet bridge has carried no deposit, and no external review has been completed |
 
-Two implementation gaps sit under the table of guarantees above. Forced inclusion covers
+One implementation gap sits under the table of guarantees above. Forced inclusion covers
 deposits only: the inbox payload's calldata is ignored, so a `withdraw` cannot be forced yet.
-And the witness-carrier defect in the E3 row means that today a derivation node does depend on
-the operator's data store, against the principle of section 2.
+A second gap was closed on 2026-11-30. Until then the carrier defect in the E3 row made every
+derivation node depend on the operator's data store, against the principle of section 2. A node
+may still fall back to that store, so the dependence is gone in normal operation and is not yet
+excluded.
 
 **Decisions this section needs from the owner**, in addition to section 19:
 
