@@ -19,12 +19,15 @@
 
 namespace qtc::test::smile2redesign {
 
+// Every member has a default member initializer, so a scenario can name only the
+// limits it sets. GCC's -Wmissing-field-initializers warns about a designated
+// initializer that leaves out a member without one.
 struct MetricBudget
 {
-    std::optional<uint64_t> max_proof_bytes;
-    std::optional<uint64_t> max_tx_bytes;
-    std::optional<int64_t> max_build_median_ns;
-    std::optional<int64_t> max_verify_median_ns;
+    std::optional<uint64_t> max_proof_bytes{};
+    std::optional<uint64_t> max_tx_bytes{};
+    std::optional<int64_t> max_build_median_ns{};
+    std::optional<int64_t> max_verify_median_ns{};
 };
 
 struct CtScenarioConfig
