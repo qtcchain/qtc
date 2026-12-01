@@ -292,7 +292,10 @@ run_ctest() {
 run_fuzz() {
   local build_dir="build-fuzz-ci"
   local corpus_dir=".ci-fuzz-corpus"
-  local seed_url="https://raw.githubusercontent.com/bitcoin-core/qa-assets/master/fuzz_corpora/p2p_headers_presync/00023f09dc69205f114e1015b894621f04c813d4"
+  # Pinned to a commit, not a branch: qa-assets prunes its corpora, and this input was
+  # deleted from the default branch in March 2026, which made the download fail (404).
+  local seed_commit="d5f74b5a1b3ef94d1800f8ab329f7955e80965f4"
+  local seed_url="https://raw.githubusercontent.com/bitcoin-core/qa-assets/${seed_commit}/fuzz_corpora/p2p_headers_presync/00023f09dc69205f114e1015b894621f04c813d4"
   local max_total_time="${FUZZ_MAX_TOTAL_TIME:-60}"
   local per_input_timeout="${FUZZ_TIMEOUT:-10}"
   mkdir -p "${corpus_dir}/p2p_headers_presync"

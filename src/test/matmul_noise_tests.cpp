@@ -99,6 +99,10 @@ bool MatrixEqualsExpected(const matmul::Matrix& m, const std::vector<std::vector
     return true;
 }
 
+// Only the macOS-only test below uses this. Without the guard, clang on other platforms
+// reports its constructor and destructor as unused (-Wunused-member-function), which
+// fails a -Werror build.
+#if defined(__APPLE__)
 class ScopedEnvVar
 {
 public:
@@ -137,6 +141,7 @@ private:
     const char* m_name;
     std::optional<std::string> m_previous;
 };
+#endif // defined(__APPLE__)
 
 } // namespace
 

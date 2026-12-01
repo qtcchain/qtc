@@ -1334,7 +1334,12 @@ UniValue BuildProofCapacitySweepReport(const ProofCapacitySweepConfig& config)
     std::optional<size_t> highest_successful_leaf_count;
     std::optional<size_t> lowest_rejected_leaf_count;
     std::optional<uint64_t> highest_successful_proof_payload_size;
-    std::optional<uint64_t> lowest_rejected_proof_payload_size;
+    // A value plus a flag, not a std::optional<uint64_t> like its neighbours. This one
+    // is also cleared inside the loop, and with that GCC 14 at -O2 no longer sees that
+    // the optional's payload is read only when it is engaged: it fails the build with
+    // -Werror=maybe-uninitialized, reported inside UniValue's constructor.
+    uint64_t lowest_rejected_proof_payload_size{0};
+    bool have_lowest_rejected_proof_payload_size{false};
 
     for (const size_t leaf_count : config.leaf_counts) {
         const UniValue report = BuildProofRuntimeReport({
@@ -1400,10 +1405,11 @@ UniValue BuildProofCapacitySweepReport(const ProofCapacitySweepConfig& config)
                 if (!lowest_rejected_leaf_count.has_value() || leaf_count < *lowest_rejected_leaf_count) {
                     lowest_rejected_leaf_count = leaf_count;
                     lowest_rejected_proof_payload_size = *rejected_size;
+                    have_lowest_rejected_proof_payload_size = true;
                 }
             } else if (!lowest_rejected_leaf_count.has_value() || leaf_count < *lowest_rejected_leaf_count) {
                 lowest_rejected_leaf_count = leaf_count;
-                lowest_rejected_proof_payload_size.reset();
+                have_lowest_rejected_proof_payload_size = false;
             }
         } else {
             throw std::runtime_error("unexpected proof runtime status: " + status);
@@ -1447,10 +1453,10 @@ UniValue BuildProofCapacitySweepReport(const ProofCapacitySweepConfig& config)
     if (lowest_rejected_leaf_count.has_value()) {
         boundary.pushKV("lowest_rejected_leaf_count", static_cast<uint64_t>(*lowest_rejected_leaf_count));
     }
-    if (lowest_rejected_proof_payload_size.has_value()) {
-        boundary.pushKV("lowest_rejected_proof_payload_size", *lowest_rejected_proof_payload_size);
+    if (have_lowest_rejected_proof_payload_size) {
+        boundary.pushKV("lowest_rejected_proof_payload_size", lowest_rejected_proof_payload_size);
         boundary.pushKV("lowest_rejected_proof_payload_overflow_bytes",
-                        *lowest_rejected_proof_payload_size - MAX_PROOF_PAYLOAD_BYTES);
+                        lowest_rejected_proof_payload_size - MAX_PROOF_PAYLOAD_BYTES);
     }
     if (highest_successful_leaf_count.has_value() && lowest_rejected_leaf_count.has_value() &&
         *lowest_rejected_leaf_count > *highest_successful_leaf_count) {

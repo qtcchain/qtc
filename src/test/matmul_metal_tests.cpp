@@ -396,6 +396,7 @@ BOOST_AUTO_TEST_CASE(metal_transcript_digest_mode_is_rejected_cleanly_by_direct_
         .b = kB,
         .r = kR,
         .digest_mode = qtc::metal::MatMulDigestMode::TRANSCRIPT,
+        .sigma = uint256{},
         .matrix_a = matrix_a.data(),
         .matrix_b = matrix_b.data(),
         .noise_e_l = noise.E_L.data(),

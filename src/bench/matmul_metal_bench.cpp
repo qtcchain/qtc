@@ -9,6 +9,7 @@
 #include <matmul/transcript.h>
 #include <metal/matmul_accel.h>
 #include <metal/oracle_accel.h>
+#include <pow.h>
 #include <primitives/block.h>
 #include <uint256.h>
 

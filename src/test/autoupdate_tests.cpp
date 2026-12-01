@@ -38,12 +38,15 @@ std::string SHA256Hex(const std::vector<unsigned char>& bytes)
 }
 
 struct FakeFetcher final : node::AutoUpdateFetcher {
+    // Every member has a default member initializer, so the tests below can name
+    // only the fields they care about. GCC's -Wmissing-field-initializers warns
+    // about a designated initializer that leaves out a member without one.
     struct Reply {
         bool ok{true};
         int status{200};
-        std::string final_url;
-        std::vector<unsigned char> body;
-        std::string error;
+        std::string final_url{};
+        std::vector<unsigned char> body{};
+        std::string error{};
     };
 
     std::map<std::string, Reply> replies;
@@ -53,7 +56,7 @@ struct FakeFetcher final : node::AutoUpdateFetcher {
     {
         calls.emplace_back(url);
         const auto it = replies.find(std::string{url});
-        if (it == replies.end()) return {.ok = false, .error = "not found"};
+        if (it == replies.end()) return {.ok = false, .final_url = {}, .body = {}, .error = "not found"};
         const auto& reply = it->second;
         return {
             .ok = reply.ok,

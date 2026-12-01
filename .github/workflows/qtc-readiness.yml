@@ -116,7 +116,7 @@ jobs:
             timeout_minutes: 45
           - name: tidy
             target: tidy
-            runs_on: macos-14
+            runs_on: macos-15
             timeout_minutes: 45
           - name: ctest
             target: ctest
