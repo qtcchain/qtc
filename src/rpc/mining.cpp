@@ -305,7 +305,10 @@ MiningPeerSyncStatus ClassifyMiningPeerSync(
 }
 
 namespace {
-Mutex g_mining_readiness_log_mutex;
+// GlobalMutex, not Mutex: for a plain Mutex at namespace scope clang's thread safety
+// analysis wants a negative-capability annotation on every function that locks it, and
+// the build fails under -Werror without one. See the note on GlobalMutex in sync.h.
+GlobalMutex g_mining_readiness_log_mutex;
 //! Message of the refusal currently in force (empty while templates are served).
 std::string g_mining_readiness_last_refusal GUARDED_BY(g_mining_readiness_log_mutex);
 //! Refusals seen since the state last changed.
