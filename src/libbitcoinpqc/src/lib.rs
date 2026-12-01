@@ -657,6 +657,12 @@ pub fn verify(
             // The C library's verify function should handle invalid lengths internally.
 
             // PQC Verification logic using FFI
+            //
+            // The last argument is the C API's `slhdsa_fips205` flag. It is 0 here
+            // because `sign` above goes through `bitcoin_pqc_sign`, which always signs
+            // with the flag off. The flag changes how SLH-DSA derives its FORS indices,
+            // so a signature only verifies under the mode it was made in. Other
+            // algorithms ignore it.
             unsafe {
                 let result = bitcoin_pqc_verify(
                     pqc_alg.into(),
@@ -666,6 +672,7 @@ pub fn verify(
                     message.len(),
                     signature.bytes.as_ptr(),
                     signature.bytes.len(),
+                    0,
                 );
                 result.into() // Converts C error enum to Result<(), PqcError>
             }
