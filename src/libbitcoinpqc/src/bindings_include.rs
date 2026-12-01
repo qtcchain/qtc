@@ -76,6 +76,7 @@ pub mod doc_bindings {
         unimplemented!("This is a doc stub")
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub unsafe fn bitcoin_pqc_verify(
         _algorithm: bitcoin_pqc_algorithm_t,
         _public_key: *const ::std::os::raw::c_uchar,
@@ -84,6 +85,7 @@ pub mod doc_bindings {
         _message_len: usize,
         _signature: *const ::std::os::raw::c_uchar,
         _signature_len: usize,
+        _slhdsa_fips205: ::std::os::raw::c_int,
     ) -> bitcoin_pqc_error_t {
         unimplemented!("This is a doc stub")
     }
@@ -172,6 +174,7 @@ pub mod ide_bindings {
         unimplemented!("This is an IDE stub")
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub unsafe fn bitcoin_pqc_verify(
         _algorithm: bitcoin_pqc_algorithm_t,
         _public_key: *const ::std::os::raw::c_uchar,
@@ -180,6 +183,7 @@ pub mod ide_bindings {
         _message_len: usize,
         _signature: *const ::std::os::raw::c_uchar,
         _signature_len: usize,
+        _slhdsa_fips205: ::std::os::raw::c_int,
     ) -> bitcoin_pqc_error_t {
         unimplemented!("This is an IDE stub")
     }
